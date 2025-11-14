@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+{% load static %}
+<!-- Coding By CodingNepal - www.codingnepalweb.com -->
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glassmorphism Login Form | CodingNepal</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <style>
+    .message {
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #ff5858;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <form action="{% url 'reg' %}" method="post"> {% csrf_token %}
+      {% if messages %}
+      {% for i in messages %}
+      <p class="message">{{ i }}</p>
+      {% endfor %}
+      {% endif %}
+      <h2>Register</h2>
+      <div class="input-field">
+        <input type="text" name="username" placeholder="Enter your username" required>
+        <label>Enter your username</label>
+      </div>
+      <div class="input-field">
+        <input type="email" name="email" placeholder="Enter your e-mail" required>
+        <label>Enter your e-mail</label>
+      </div>
+      <div class="input-field">
+        <input type="password" name="password1" placeholder="Enter your password" required>
+        <label>Enter your password</label>
+      </div>
+      <div class="input-field">
+        <input type="password" name="password2" placeholder="Confirm your password" required>
+        <label>Confirm your password</label>
+      </div>
+      <div class="forget">
+        <label for="remember">
+          <input type="checkbox" id="remember">
+          <p>Remember me</p>
+        </label>
+      </div>
+      <button type="submit">Register</button>
+      <div class="register">
+        <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+      </div>
+    </form>
+  </div>
+</body>
+
+</html>
